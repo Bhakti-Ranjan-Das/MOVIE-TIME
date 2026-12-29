@@ -1,0 +1,32 @@
+{
+  "titlesWithIMDbId": 184240,
+  "titlesWithScore": 147913,
+  "preloadedCreditRecords": 3363,
+  "creditNamesListed": 3080,
+  "snapshotDate": "2026-12-26",
+  "OdiaRated": 602,
+  "HindiRated": 6834,
+  "dataSources": [
+    "https://datasets.imdbws.com/title.ratings.tsv.gz",
+    "https://query.wikidata.org/sparql",
+    "https://www.wikidata.org/w/api.php",
+    "https://datasets.imdbws.com/title.basics.tsv.gz",
+    "https://datasets.imdbws.com/title.principals.tsv.gz",
+    "https://datasets.imdbws.com/title.crew.tsv.gz",
+    "https://datasets.imdbws.com/name.basics.tsv.gz"
+  ],
+  "IMDbLicense": "Individual personal and non-commercial use only; IMDb permission and attribution required. https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX",
+  "titlesWithIMDbGenres": 176554,
+  "IMDbCreditTitles": 182893,
+  "roles": {
+    "cast": 177223,
+    "director": 175486,
+    "writer": 155680,
+    "producer": 116805,
+    "music": 98984,
+    "cinematography": 121555,
+    "editor": 110408
+  },
+  "source": "IMDb individual personal non-commercial dataset snapshot",
+  "additionalIMDbCreditTitles": 101337
+}

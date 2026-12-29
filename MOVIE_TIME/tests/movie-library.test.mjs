@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {mkdtempSync,readFileSync,readdirSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {readLibrary,writeLibrary,handleLibrary} from '../lib/movie-library.mjs';
+const field=join(mkdtempSync(join(tmpdir(),'movie-library-')),'library.sqlite');
+const create=()=>{const db=new DatabaseSync(field);return {db,async batch(queries){db.exec('BEGIN IMMEDIATE');try{const r=queries.map(q=>q.execute());db.exec('COMMIT');return r}catch(e){db.exec('ROLLBACK');throw e}},prepare(sql){return {bind(...args){return {async first(){return db.prepare(sql).get(...args)},execute(){return {meta:{changes:Number(db.prepare(sql).run(...args).changes)}}},async run(){return this.execute()}}}}}}};
+test('durable, account-isolated, concurrent, idempotent review and library storage',async()=>{
+ let d=create();for(const migration of readdirSync('drizzle').filter(x=>x.endsWith('.sql')).sort())d.db.exec(readFileSync('drizzle/'+migration,'utf8'));
+ const review={verdict:'love',text:'Wonderful film',rating:9,date:'2026-12-26T14:00:00.000Z',vibes:{emotion:5,action:4}};
+ await writeLibrary(d,'alice','review_001',[{type:'review.set',id:'dune',value:review},{type:'membership',list:'watched',id:'dune',value:true},{type:'collection.create',value:{id:'c12345',name:'Favourite films',items:['dune']}},{type:'profile',value:'Alice'}]);
+ await writeLibrary(d,'alice','local_film_001',[{type:'review.set',id:'M0123456789abcdef',value:review},{type:'membership',list:'watched',id:'M0123456789abcdef',value:true}]);
+ d.db.close();d=create();
+ assert.equal((await readLibrary(d,'alice')).state.reviews.M0123456789abcdef.rating,9);
+ assert.ok((await readLibrary(d,'alice')).state.watched.includes('M0123456789abcdef'));
+ assert.deepEqual((await readLibrary(d,'alice')).state.reviews.dune,review);
+ assert.deepEqual((await readLibrary(d,'alice')).state.collections[0].items,['dune']);
+ assert.equal((await readLibrary(d,'bob')).state.reviews.dune,undefined);
+ await Promise.all([writeLibrary(d,'alice','list_00001',[{type:'membership',list:'watchlist',id:'panchayat',value:true}]),writeLibrary(d,'alice','list_00002',[{type:'membership',list:'watchlist',id:'interstellar',value:true}])]);
+ const saved=await readLibrary(d,'alice');assert.equal(saved.state.watchlist.length,2);
+ const repeated=await writeLibrary(d,'alice','list_00002',[{type:'membership',list:'watchlist',id:'interstellar',value:true}]);assert.equal(repeated.revision,saved.revision);
+ // Even after the legacy 128-entry cache rolls over, replay cannot undo a later removal.
+ for(let i=0;i<132;i++)await writeLibrary(d,'alice','rollover_'+String(i).padStart(4,'0'),[{type:'profile',value:'Alice'}]);
+ await writeLibrary(d,'alice','remove_0001',[{type:'membership',list:'watchlist',id:'interstellar',value:false}]);
+ const beforeReplay=await readLibrary(d,'alice');
+ const replay=await writeLibrary(d,'alice','list_00002',[{type:'membership',list:'watchlist',id:'interstellar',value:true}]);
+ assert.equal(replay.revision,beforeReplay.revision);assert.ok(!replay.state.watchlist.includes('interstellar'));
+ const unauthorized=await handleLibrary(new Request('https://example.test/api/library'),d);assert.equal(unauthorized.status,401);
+ const req=new Request('https://example.test/api/library',{headers:{'oai-authenticated-user-id':'alice','oai-authenticated-user-full-name':'Alice'}});
+ const response=await handleLibrary(req,d);assert.equal(response.status,200);assert.equal((await response.json()).state.reviews.dune.rating,9);
+ const del=await handleLibrary(new Request('https://example.test/api/library',{method:'POST',headers:{'oai-authenticated-user-id':'alice','content-type':'application/json',origin:'https://example.test'},body:JSON.stringify({batchId:'delete_0001',operations:[{type:'review.delete',id:'dune'}]})}),d);assert.equal(del.status,200);assert.equal((await readLibrary(d,'alice')).state.reviews.dune,undefined);
+ const switched=await handleLibrary(new Request('https://example.test/api/library',{method:'POST',headers:{'oai-authenticated-user-id':'alice','x-movie-account':'wrong-account','content-type':'application/json'},body:JSON.stringify({batchId:'misroute_001',operations:[{type:'membership',list:'watched',id:'rrr',value:true}]})}),d);assert.equal(switched.status,409);
+ const forged=await handleLibrary(new Request('https://example.test/api/library',{method:'POST',headers:{'oai-authenticated-user-id':'alice','content-type':'application/json',origin:'https://evil.test'},body:'{}'}),d);assert.equal(forged.status,403);
+ d.db.close();rmSync(field.slice(0,field.lastIndexOf('/')),{recursive:true,force:true});
+});

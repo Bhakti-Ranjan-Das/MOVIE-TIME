@@ -1,0 +1,349 @@
+{
+  "source": "Wikidata Query Service",
+  "license": "CC0 1.0",
+  "snapshotDate": "2026-12-26",
+  "uniqueRecords": 213290,
+  "types": {
+    "Series": 35019,
+    "Movie": 178271
+  },
+  "languageCounts": {
+    "Series / Japanese": 7072,
+    "Series / English": 11928,
+    "Series / Korean": 3977,
+    "Series / Spanish": 3907,
+    "Movie / English": 79095,
+    "Movie / Korean": 9795,
+    "Movie / Hindi": 8165,
+    "Movie / Bengali": 2834,
+    "Movie / Marathi": 888,
+    "Movie / Malayalam": 4816,
+    "Movie / Odia": 1213,
+    "Movie / Japanese": 9484,
+    "Movie / Thai": 11,
+    "Movie / Tamil": 6662,
+    "Movie / Telugu": 7293,
+    "Movie / Spanish": 9537,
+    "Movie / French": 294,
+    "Series / Hindi": 847,
+    "Movie / Kannada": 2432,
+    "Movie / Arabic": 82,
+    "Series / Marathi": 43,
+    "Series / Russian": 8,
+    "Series / Malayalam": 42,
+    "Series / Bengali": 64,
+    "Movie / Finnish": 11,
+    "Series / Tamil": 172,
+    "Movie / Italian": 157,
+    "Movie / Greek": 38,
+    "Movie / German": 252,
+    "Series / French": 18,
+    "Series / Kannada": 9,
+    "Movie / Russian": 162,
+    "Series / Italian": 12,
+    "Series / Greek": 1,
+    "Movie / Ukrainian": 45,
+    "Series / Telugu": 32,
+    "Series / German": 10,
+    "Series / Arabic": 9,
+    "Series / Hebrew": 5,
+    "Movie / Persian": 38,
+    "Movie / Polish": 22,
+    "Movie / Turkish": 12,
+    "Movie / Danish": 5,
+    "Movie / Swedish": 14,
+    "Movie / Portuguese": 37,
+    "Series / Odia": 190,
+    "Movie / Chinese": 20,
+    "Movie / Norwegian": 8,
+    "Movie / Hebrew": 49,
+    "Series / Chinese": 2,
+    "Series / Norwegian": 2,
+    "Series / Polish": 1,
+    "Series / Finnish": 1,
+    "Series / Swedish": 2,
+    "Series / Danish": 2,
+    "Series / Portuguese": 5,
+    "Series / Persian": 2,
+    "Movie / Czech": 1
+  },
+  "sourceBatches": [
+    {
+      "source": "odia.json",
+      "language": "Odia",
+      "kind": "Movie",
+      "returnedRecords": 1213,
+      "addedUnique": 1213
+    },
+    {
+      "source": "film_odia.json",
+      "language": "Odia",
+      "kind": "Movie",
+      "returnedRecords": 1211,
+      "addedUnique": 0
+    },
+    {
+      "source": "hindi.csv.json",
+      "language": "Hindi",
+      "kind": "Movie",
+      "returnedRecords": 8155,
+      "addedUnique": 8129
+    },
+    {
+      "source": "english.csv.json",
+      "language": "English",
+      "kind": "Movie",
+      "returnedRecords": 16111,
+      "addedUnique": 14842
+    },
+    {
+      "source": "film_tamil.json",
+      "language": "Tamil",
+      "kind": "Movie",
+      "returnedRecords": 6730,
+      "addedUnique": 6620
+    },
+    {
+      "source": "film_telugu.json",
+      "language": "Telugu",
+      "kind": "Movie",
+      "returnedRecords": 7339,
+      "addedUnique": 7134
+    },
+    {
+      "source": "film_kannada.json",
+      "language": "Kannada",
+      "kind": "Movie",
+      "returnedRecords": 2440,
+      "addedUnique": 2388
+    },
+    {
+      "source": "film_malayalam.json",
+      "language": "Malayalam",
+      "kind": "Movie",
+      "returnedRecords": 4834,
+      "addedUnique": 4758
+    },
+    {
+      "source": "film_bengali.json",
+      "language": "Bengali",
+      "kind": "Movie",
+      "returnedRecords": 2856,
+      "addedUnique": 2803
+    },
+    {
+      "source": "film_marathi.json",
+      "language": "Marathi",
+      "kind": "Movie",
+      "returnedRecords": 898,
+      "addedUnique": 855
+    },
+    {
+      "source": "film_korean.json",
+      "language": "Korean",
+      "kind": "Movie",
+      "returnedRecords": 10000,
+      "addedUnique": 9755
+    },
+    {
+      "source": "film_japanese.json",
+      "language": "Japanese",
+      "kind": "Movie",
+      "returnedRecords": 10000,
+      "addedUnique": 9340
+    },
+    {
+      "source": "film_spanish.json",
+      "language": "Spanish",
+      "kind": "Movie",
+      "returnedRecords": 10000,
+      "addedUnique": 9030
+    },
+    {
+      "source": "series_odia.json",
+      "language": "Odia",
+      "kind": "Series",
+      "returnedRecords": 190,
+      "addedUnique": 190
+    },
+    {
+      "source": "series_hindi.json",
+      "language": "Hindi",
+      "kind": "Series",
+      "returnedRecords": 777,
+      "addedUnique": 773
+    },
+    {
+      "source": "series_english.json",
+      "language": "English",
+      "kind": "Series",
+      "returnedRecords": 11901,
+      "addedUnique": 11684
+    },
+    {
+      "source": "series_tamil.json",
+      "language": "Tamil",
+      "kind": "Series",
+      "returnedRecords": 166,
+      "addedUnique": 164
+    },
+    {
+      "source": "series_telugu.json",
+      "language": "Telugu",
+      "kind": "Series",
+      "returnedRecords": 29,
+      "addedUnique": 27
+    },
+    {
+      "source": "series_kannada.json",
+      "language": "Kannada",
+      "kind": "Series",
+      "returnedRecords": 9,
+      "addedUnique": 9
+    },
+    {
+      "source": "series_malayalam.json",
+      "language": "Malayalam",
+      "kind": "Series",
+      "returnedRecords": 38,
+      "addedUnique": 35
+    },
+    {
+      "source": "series_bengali.json",
+      "language": "Bengali",
+      "kind": "Series",
+      "returnedRecords": 64,
+      "addedUnique": 62
+    },
+    {
+      "source": "series_marathi.json",
+      "language": "Marathi",
+      "kind": "Series",
+      "returnedRecords": 43,
+      "addedUnique": 41
+    },
+    {
+      "source": "series_korean.json",
+      "language": "Korean",
+      "kind": "Series",
+      "returnedRecords": 3982,
+      "addedUnique": 3965
+    },
+    {
+      "source": "series_japanese.json",
+      "language": "Japanese",
+      "kind": "Series",
+      "returnedRecords": 7098,
+      "addedUnique": 7045
+    },
+    {
+      "source": "series_spanish.json",
+      "language": "Spanish",
+      "kind": "Series",
+      "returnedRecords": 3935,
+      "addedUnique": 3840
+    }
+  ],
+  "coverage": "Original snapshot plus deduplicated English, Hindi, Tamil, Telugu, Kannada, Malayalam and US country-of-production Wikidata queries. Selected film, television film, short film, television series, web series and miniseries classes where returned. Hollywood & English cinema includes US-produced and English-language records; categories overlap. Not exhaustive; source records can be incomplete. New IMDb adult-flagged records excluded.",
+  "regionCounts": {
+    "Hollywood & English cinema": {
+      "Series": 18935,
+      "Movie": 117077
+    },
+    "Bollywood / Hindi": {
+      "Movie": 8165,
+      "Series": 847
+    },
+    "South Indian": {
+      "Movie": 20987,
+      "Series": 255
+    },
+    "Odia": {
+      "Movie": 1213,
+      "Series": 190
+    }
+  },
+  "additionalUnique": 108588,
+  "additionalSourceBatches": [
+    {
+      "source": "english_film.csv",
+      "uniqueRecords": 70946,
+      "returnedRows": 80721,
+      "type": "Movie"
+    },
+    {
+      "source": "english_series.csv",
+      "uniqueRecords": 10907,
+      "returnedRows": 11100,
+      "type": "Series"
+    },
+    {
+      "source": "hindi_movie.csv",
+      "uniqueRecords": 7744,
+      "returnedRows": 7922,
+      "type": "Movie"
+    },
+    {
+      "source": "hindi_series.csv",
+      "uniqueRecords": 771,
+      "returnedRows": 774,
+      "type": "Series"
+    },
+    {
+      "source": "south_extended_movie.csv",
+      "uniqueRecords": 10050,
+      "returnedRows": 10458,
+      "type": "Movie"
+    },
+    {
+      "source": "south_extended_series.csv",
+      "uniqueRecords": 1339,
+      "returnedRows": 1351,
+      "type": "Series"
+    },
+    {
+      "source": "south_movie.csv",
+      "uniqueRecords": 18314,
+      "returnedRows": 18719,
+      "type": "Movie"
+    },
+    {
+      "source": "south_series.csv",
+      "uniqueRecords": 242,
+      "returnedRows": 242,
+      "type": "Series"
+    },
+    {
+      "source": "us_extended_movie.csv",
+      "uniqueRecords": 25702,
+      "returnedRows": 26158,
+      "type": "Movie"
+    },
+    {
+      "source": "us_extended_series.csv",
+      "uniqueRecords": 1142,
+      "returnedRows": 1174,
+      "type": "Series"
+    },
+    {
+      "source": "us_film.csv",
+      "uniqueRecords": 69198,
+      "returnedRows": 78466,
+      "type": "Movie"
+    },
+    {
+      "source": "us_series.csv",
+      "uniqueRecords": 13342,
+      "returnedRows": 13667,
+      "type": "Series"
+    }
+  ],
+  "additionalSourceEndpoint": "https://query-next.wikidata.org/sparql",
+  "additionalSourceLicense": "CC0 1.0",
+  "regionDefinition": {
+    "Hollywood & English cinema": "United States production country OR English original language. Not all records are Hollywood studio productions.",
+    "Bollywood / Hindi": "Hindi original language; Hindi-language series are included.",
+    "South Indian": "Tamil, Telugu, Kannada or Malayalam original language.",
+    "Odia": "Odia original language."
+  }
+}

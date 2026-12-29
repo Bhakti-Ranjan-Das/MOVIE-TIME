@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+test('Movie Time branding is before the main catalogue and restricted to Home',()=>{
+ const html=readFileSync('app/site.html','utf8'),css=readFileSync('public/brand-footer.css','utf8');
+ const start=html.indexOf('<section id="movie-time-brand"'),end=html.indexOf('<main id="main"');
+ assert.ok(start>html.indexOf('id="syncBar"')&&end>start);
+ assert.ok(html.indexOf('<footer class="site-footer">')>html.indexOf('</main>'));
+ const js=readFileSync('public/app.js','utf8');
+ assert.ok(js.includes("brand.hidden=r!=='home'"));
+ const section=html.slice(start,end);
+ assert.match(section,/MOVIE <span>TIME<\/span>/);
+ assert.ok(section.includes('X Enjoys Movies'));
+ assert.ok(section.includes('𝒜𝓃𝓎 𝒯𝒾𝓂𝑒 𝒾𝓈 𝑀𝑜𝓋𝒾𝑒 𝒯𝒾𝓂𝑒'));
+ assert.ok(section.includes('Made in India'));
+ assert.ok(section.includes('href="mailto:movietimexenjoymovies@gmail.com"'));
+ assert.ok(html.includes('href="brand-footer.css"'));
+ assert.ok(section.includes("to=movietimexenjoymovies%40gmail.com"));
+ assert.match(css,/clamp\(/);
+ assert.equal(html.match(/id="movie-time-brand"/g).length,1);
+});
